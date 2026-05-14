@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>That's Brand — a post for LinkedIn</title>
+  <meta name="description" content="Building a brand online is the highest-leverage thing a human can do right now.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="That's Brand">
+  <meta property="og:description" content="Building a brand online is the highest-leverage thing a human can do right now.">
+  <meta property="og:image" content="/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #fafaf7;
+      --bg1: #ffffff;
+      --ink0: #1a1a1a;
+      --ink1: #3c3c3b;
+      --ink-mute: #7f7f7d;
+      --line: #d8d8d6;
+      --line-strong: #b7b7b5;
+      --accent: #d946a0;
+      --accent-soft: #edb2d4;
+      --display: 'Fraunces', Georgia, serif;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(17px, 0.4vw + 15px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+
+    .doc {
+      max-width: 660px; margin: 0 auto;
+      padding: clamp(36px, 8vw, 96px) clamp(20px, 5vw, 32px) clamp(64px, 12vw, 160px);
+    }
+
+    .running-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: clamp(40px, 7vw, 80px);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .running-head .right { color: var(--accent); }
+
+    /* Editorial frontispiece — pure CSS, no image */
+    .frontispiece {
+      position: relative; aspect-ratio: 3/2; margin: 0 -8px clamp(48px, 8vw, 80px);
+      border-radius: 4px; overflow: hidden;
+      background:
+        radial-gradient(80% 60% at 18% 30%, rgba(217,70,160,.18), transparent 70%),
+        radial-gradient(60% 50% at 78% 70%, rgba(217,70,160,.10), transparent 70%),
+        linear-gradient(145deg, #fafaf7 0%, #f1ecea 60%, #ece4e8 100%);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .frontispiece::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='.85' /></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/></svg>");
+      opacity: .14; mix-blend-mode: multiply;
+    }
+    .frontispiece .mark {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(80px, 14vw, 156px); line-height: 1; letter-spacing: -0.03em;
+      color: rgba(26,26,26,.78); user-select: none;
+    }
+    .frontispiece .mark em { color: var(--accent); font-style: italic; }
+    .frontispiece .corner {
+      position: absolute; bottom: 16px; right: 18px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .frontispiece .corner-l {
+      position: absolute; top: 16px; left: 18px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    h1 {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(36px, 5.5vw, 56px); line-height: 1.05; letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: italic; color: var(--accent); font-weight: 500; }
+    .lede {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(20px, 1.5vw + 14px, 26px); line-height: 1.4;
+      color: var(--ink1);
+      margin-bottom: clamp(32px, 6vw, 56px);
+      max-width: 38ch;
+    }
+    .byline {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding-bottom: clamp(36px, 6vw, 56px);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: clamp(36px, 6vw, 56px);
+      display: flex; gap: 14px; flex-wrap: wrap;
+    }
+    .byline span { display: inline-flex; align-items: center; gap: 8px; }
+    .byline .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+    /* The actual post block — designed to LOOK like a LinkedIn card */
+    .post-card {
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: clamp(24px, 4vw, 40px);
+      margin: 0 0 clamp(36px, 6vw, 56px);
+      box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 18px 48px -24px rgba(217,70,160,.18);
+    }
+    .post-card .head {
+      display: flex; gap: 12px; align-items: center;
+      padding-bottom: 18px; margin-bottom: 22px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .post-card .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #b8327f);
+      display: grid; place-items: center; color: white;
+      font-family: var(--display); font-weight: 500; font-size: 18px; font-style: italic;
+      flex-shrink: 0;
+    }
+    .post-card .head .who { display: flex; flex-direction: column; gap: 2px; }
+    .post-card .head .name { font-weight: 600; color: var(--ink0); font-size: 15px; }
+    .post-card .head .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .post-body p {
+      margin-bottom: 1em; color: var(--ink0); font-size: 16px; line-height: 1.65;
+    }
+    .post-body p.lead {
+      font-weight: 500; font-size: 17px;
+    }
+    .post-body strong { font-weight: 600; }
+    .post-body .em-dash { color: var(--accent); font-weight: 400; }
+    .post-body .hr {
+      height: 1px; background: var(--line); margin: 8px 0; border: 0;
+    }
+
+    .post-actions {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      padding-top: 24px; margin-top: 26px;
+      border-top: 1px dashed var(--line);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 22px;
+      font-family: var(--body); font-weight: 500; font-size: 14px; letter-spacing: 0.01em;
+      border-radius: 6px; text-decoration: none; border: 1px solid transparent;
+      cursor: pointer; transition: all .18s ease;
+    }
+    .btn-primary {
+      background: var(--accent); color: white;
+      box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 6px 18px -6px rgba(217,70,160,.5);
+    }
+    .btn-primary:hover { background: #c8358e; transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--bg0); color: var(--ink0); border-color: var(--line-strong);
+    }
+    .btn-ghost:hover { border-color: var(--ink0); }
+    .btn .icon { width: 16px; height: 16px; }
+    .copy-flash {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); opacity: 0; transition: opacity .2s;
+      align-self: center;
+    }
+    .copy-flash.show { opacity: 1; }
+
+    /* Essay body — context around the post */
+    .doc h2 {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; letter-spacing: -0.015em;
+      margin: clamp(48px, 8vw, 72px) 0 14px;
+      color: var(--ink0);
+    }
+    .doc h2 .num {
+      font-family: var(--mono); font-size: 11px; color: var(--accent);
+      letter-spacing: 0.18em; text-transform: uppercase; vertical-align: 0.4em;
+      margin-right: 12px; font-weight: 400;
+    }
+    .doc h2 em { font-style: italic; }
+    .doc p { margin-bottom: 1.1em; color: var(--ink1); }
+    .doc strong { color: var(--ink0); font-weight: 600; }
+    .doc em { font-style: italic; color: var(--ink0); }
+
+    .doc blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(20px, 1vw + 16px, 24px); line-height: 1.4;
+      padding: 6px 0 6px 24px; margin: 28px 0;
+      border-left: 2px solid var(--accent);
+      color: var(--ink0);
+    }
+    .doc blockquote cite {
+      display: block; margin-top: 12px; font-style: normal;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    .key-detail {
+      display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px;
+      padding: 24px; margin: 40px 0;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--bg1);
+      font-family: var(--mono); font-size: 13px;
+    }
+    .key-detail dt { color: var(--ink-mute); letter-spacing: 0.1em; text-transform: uppercase; font-size: 11px; }
+    .key-detail dd { color: var(--ink0); }
+
+    .colophon {
+      margin-top: clamp(80px, 12vw, 140px); padding-top: clamp(40px, 6vw, 64px);
+      border-top: 1px solid var(--line);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-mute); text-align: center;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .colophon a { color: var(--ink-mute); text-decoration: none; }
+    .colophon a:hover { color: var(--accent); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .doc > * { opacity: 0; transform: translateY(8px); animation: settle 1s ease-out forwards; }
+      .doc > *:nth-child(1) { animation-delay: 0s; }
+      .doc > *:nth-child(2) { animation-delay: .12s; }
+      .doc > *:nth-child(3) { animation-delay: .24s; }
+      .doc > *:nth-child(n+4) { animation-delay: .36s; }
+      @keyframes settle { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    @media (max-width: 480px) {
+      .post-actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<article class="doc">
+
+  <header class="running-head">
+    <span>That's Brand</span>
+    <span class="right">A POST · LINKEDIN</span>
+  </header>
+
+  <div class="frontispiece" aria-hidden="true">
+    <span class="corner-l">N° 001 — Field Note</span>
+    <span class="mark">That's <em>brand.</em></span>
+    <span class="corner">Liam · NC ⇄ NY</span>
+  </div>
+
+  <h1>Building a brand online is the <em>highest-leverage</em> thing a human can do right now.</h1>
+  <p class="lede">You never know who you'll meet. You never know what'll find you.</p>
+  <p class="byline">
+    <span><span class="dot"></span>By Liam</span>
+    <span>Posted 14 May 2026</span>
+    <span>Personal essay / LinkedIn draft</span>
+  </p>
+
+  <!-- The ready-to-paste LinkedIn post -->
+  <section class="post-card" id="post">
+    <div class="head">
+      <div class="avatar">L</div>
+      <div class="who">
+        <span class="name">Liam</span>
+        <span class="sub">Draft · ready to paste</span>
+      </div>
+    </div>
+    <div class="post-body" id="post-text">
+      <p class="lead">Building a brand online is one of the most important things a human can do.</p>
+      <p>Not because it's vain. Because it's a magnet.</p>
+      <p>Quick story: I was one of the earliest users of JellyJelly. Not because I'm some crypto genius. I was just hanging out on the internet, paying a little attention to meme coins, and I noticed the cofounder of Venmo and Sam Lessin were launching one.</p>
+      <p>I thought: <em>that's interesting. I trust those names.</em> So I bought some.</p>
+      <p>Now I text the cofounder of Venmo every now and then.</p>
+      <p>I live in North Carolina. He lives in New York. There is no version of the offline world where that connection exists. No mutual friend introduced us. No conference badge. No alumni network.</p>
+      <p>I was just paying attention on the internet. And I showed up early.</p>
+      <p><strong>That's brand.</strong></p>
+      <p>Brand isn't a logo. Brand isn't a color palette. Brand isn't a tagline. Brand is the reason a stranger in another state takes your text. It's showing up on the internet enough, with enough taste, that the right doors quietly open.</p>
+      <p>It doesn't make sense on paper. But that's the whole point.</p>
+      <p>Post something today. Be reachable. Have a take. That's the entire strategy.</p>
+    </div>
+
+    <div class="post-actions">
+      <button class="btn btn-primary" id="copyBtn" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy post
+      </button>
+      <a class="btn btn-primary" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3v9zM6.5 8.25A1.75 1.75 0 1 1 6.5 4.75a1.75 1.75 0 0 1 0 3.5zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+        Open LinkedIn composer
+      </a>
+      <span class="copy-flash" id="copyFlash">copied ✓</span>
+    </div>
+  </section>
+
+  <!-- Field notes — context for Liam -->
+  <h2><span class="num">§ 01</span><em>Why this post</em></h2>
+  <p>You said it out loud on a JellyJelly clip: building a brand online is the most important thing a person can do because you never know who shows up. The proof in your pocket is the meme-coin moment — early on JellyJelly, attention paying off as a text thread with the cofounder of Venmo. That's not a flex; it's a thesis. The post above turns it into 220 words.</p>
+
+  <h2><span class="num">§ 02</span><em>What it's anchored to</em></h2>
+  <p>JellyJelly launched 29 January 2025, co-created by Iqram Magdon-Ismail (Venmo cofounder) and Sam Lessin (Slow Ventures GP, ex-Facebook VP of Product). You don't have to name Iqram in the post — the draft keeps it at "the cofounder of Venmo," matching how you told the story on the clip. If you want it sharper, swap that one phrase before you publish.</p>
+
+  <blockquote>
+    Brand is the reason a stranger in another state takes your text.
+    <cite>— the line worth keeping</cite>
+  </blockquote>
+
+  <h2><span class="num">§ 03</span><em>How to ship it</em></h2>
+  <p>Hit <strong>Copy post</strong>. Hit <strong>Open LinkedIn composer</strong>. Paste. Read it once, then post. If you want to soften the meme-coin angle for the LinkedIn crowd, change "I bought some" to "I paid attention" — same point, less crypto smell. Otherwise it's good as-is.</p>
+
+  <dl class="key-detail">
+    <dt>Length</dt><dd>~220 words · 1,300 chars (LinkedIn cap: 3,000)</dd>
+    <dt>Tone</dt><dd>Candid, founder-voice, short sentences</dd>
+    <dt>Hook</dt><dd>Line 1 — works in the feed preview</dd>
+    <dt>Mic-drop</dt><dd>"That's the entire strategy."</dd>
+    <dt>Edit before posting</dt><dd>Optional: name Iqram directly, or add a CTA</dd>
+  </dl>
+
+  <footer class="colophon">
+    <span>Drafted for @Liam · 14 May 2026</span>
+    <span>That's brand.</span>
+  </footer>
+
+</article>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+<script>
+(function() {
+  const btn = document.getElementById('copyBtn');
+  const flash = document.getElementById('copyFlash');
+  const text = `Building a brand online is one of the most important things a human can do.
+
+Not because it's vain. Because it's a magnet.
+
+Quick story: I was one of the earliest users of JellyJelly. Not because I'm some crypto genius. I was just hanging out on the internet, paying a little attention to meme coins, and I noticed the cofounder of Venmo and Sam Lessin were launching one.
+
+I thought: that's interesting. I trust those names. So I bought some.
+
+Now I text the cofounder of Venmo every now and then.
+
+I live in North Carolina. He lives in New York. There is no version of the offline world where that connection exists. No mutual friend introduced us. No conference badge. No alumni network.
+
+I was just paying attention on the internet. And I showed up early.
+
+That's brand.
+
+Brand isn't a logo. Brand isn't a color palette. Brand isn't a tagline. Brand is the reason a stranger in another state takes your text. It's showing up on the internet enough, with enough taste, that the right doors quietly open.
+
+It doesn't make sense on paper. But that's the whole point.
+
+Post something today. Be reachable. Have a take. That's the entire strategy.`;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash.classList.add('show');
+      btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied';
+      setTimeout(() => { flash.classList.remove('show'); btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy post'; }, 2200);
+    } catch (e) {
+      // Fallback — select text
+      const range = document.createRange();
+      range.selectNode(document.getElementById('post-text'));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand('copy');
+      flash.classList.add('show');
+      setTimeout(() => flash.classList.remove('show'), 2200);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
